@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Aptitude Mock Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEFF2;
+    --card:#FFFFFF;
+    --ink:#1B2430;
+    --ink-soft:#5B6675;
+    --line:#D7DBE0;
+    --accent:#2F6F4F;
+    --accent-soft:#E4EFE9;
+    --alert:#C24914;
+    --alert-soft:#FBEAE0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif;-webkit-font-smoothing:antialiased;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+  .screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+  .landing{justify-content:center;padding:32px 20px;}
+  .ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 1px 3px rgba(27,36,48,0.06);}
+  .ticket-top{padding:28px 28px 20px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;}
+  .ticket h1{font-size:26px;line-height:1.2;margin:0 0 8px;font-weight:700;}
+  .ticket p.sub{color:var(--ink-soft);font-size:14.5px;margin:0;line-height:1.5;}
+  .perforation{position:relative;height:0;border-top:2px dashed var(--line);margin:0 0;}
+  .perforation::before,.perforation::after{content:"";position:absolute;top:-9px;width:18px;height:18px;background:var(--paper);border-radius:50%;}
+  .perforation::before{left:-9px;}
+  .perforation::after{right:-9px;}
+  .ticket-bottom{padding:22px 28px 28px;}
+  .meta-row{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+  .meta-row div span{display:block;color:var(--ink);font-weight:600;font-size:13.5px;margin-top:2px;}
+  label.field-label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+  input#studentName, select.field-select{width:100%;padding:12px 14px;font-size:16px;font-family:'Source Serif 4',serif;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);}
+  input#studentName:focus, select.field-select:focus{outline:none;border-color:var(--accent);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;padding:14px 22px;border-radius:9px;border:none;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary{background:var(--accent);color:#fff;width:100%;margin-top:18px;}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(47,111,79,0.28);}
+  .btn-primary:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed;transform:none;box-shadow:none;}
+  .warn-note{margin-top:14px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;background:var(--accent-soft);border-radius:8px;padding:10px 12px;}
+  .admin-access-link{display:block;text-align:center;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--line);text-decoration:none;letter-spacing:0.05em;opacity:0.7;cursor:pointer;background:none;border:none;width:100%;padding:4px;}
+  .admin-access-link:hover{color:var(--ink-soft);opacity:1;}
+
+  /* ---------- Instructions ---------- */
+  .instructions{justify-content:center;padding:32px 20px;}
+  .instr-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:640px;width:100%;padding:0;overflow:hidden;}
+  .instr-head{padding:26px 28px 18px;}
+  .instr-head h1{font-family:'Space Grotesk',sans-serif;font-size:23px;margin:0 0 6px;}
+  .instr-head p{color:var(--ink-soft);font-size:14px;margin:0;line-height:1.5;}
+  .instr-body{padding:6px 28px 26px;}
+  .sect-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);}
+  .sect-row:first-child{border-top:none;}
+  .sect-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);font-weight:700;background:var(--accent-soft);border-radius:6px;padding:3px 8px;min-width:20px;text-align:center;}
+  .sect-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14.5px;flex:1;margin-left:12px;}
+  .sect-meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);text-align:right;line-height:1.5;}
+  .instr-summary{display:flex;justify-content:space-between;background:var(--paper);border-radius:9px;padding:14px 16px;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .instr-summary b{color:var(--ink);font-size:14px;display:block;margin-top:2px;}
+  .instr-rules{margin-top:16px;font-size:13px;color:var(--ink-soft);line-height:1.7;padding-left:18px;}
+
+  /* ---------- Language picker (before Section 5) ---------- */
+  .langpick{justify-content:center;padding:32px 20px;}
+  .lang-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:440px;width:100%;padding:30px 28px;}
+  .lang-card h1{font-family:'Space Grotesk',sans-serif;font-size:21px;margin:0 0 6px;}
+  .lang-card p.sub{color:var(--ink-soft);font-size:14px;margin:0 0 18px;line-height:1.5;}
+
+  /* ---------- Exam ---------- */
+  .exam-header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);}
+  .exam-header-inner{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .cand-info{display:flex;flex-direction:column;}
+  .cand-info .name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;}
+  .cand-info .progress{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .section-pill{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent);background:var(--accent-soft);border-radius:20px;padding:2px 9px;margin-top:3px;display:inline-block;width:fit-content;letter-spacing:0.03em;}
+  .timer-badge{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:20px;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:8px 14px;letter-spacing:0.02em;min-width:88px;text-align:center;}
+  .timer-badge.danger{background:var(--alert-soft);color:var(--alert);}
+
+  .exam-body{max-width:760px;margin:0 auto;padding:22px 20px 120px;width:100%;}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px;margin-bottom:16px;}
+  .qnum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px;}
+  .qtext{font-size:16px;line-height:1.55;margin-bottom:14px;}
+  .qtext pre{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;overflow-x:auto;margin:10px 0 0;line-height:1.5;}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;border:1.5px solid transparent;margin-bottom:4px;}
+  .opt:hover{background:var(--paper);}
+  .opt input{margin-top:3px;accent-color:var(--accent);}
+  .opt.selected{background:var(--accent-soft);border-color:var(--accent);}
+  .opt span{font-size:15px;line-height:1.4;}
+
+  .submit-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:14px 20px;display:flex;justify-content:center;z-index:10;}
+  .submit-bar-inner{max-width:760px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .answered-count{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+  .btn-submit{background:var(--ink);color:#fff;padding:13px 26px;}
+  .btn-next-section{background:var(--accent);color:#fff;padding:13px 26px;}
+
+  /* ---------- Result ---------- */
+  .result{justify-content:center;padding:32px 20px;}
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:460px;width:100%;padding:32px 28px;text-align:center;}
+  .score-num{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:56px;color:var(--accent);line-height:1;}
+  .score-label{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);letter-spacing:0.08em;text-transform:uppercase;margin-top:6px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:24px;}
+  .stat{background:var(--paper);border-radius:9px;padding:12px 8px;}
+  .stat .n{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:19px;}
+  .stat .l{font-size:11px;color:var(--ink-soft);margin-top:3px;font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- Admin ---------- */
+  .admin{padding:24px 16px 60px;align-items:stretch;}
+  .admin-wrap{max-width:1080px;margin:0 auto;width:100%;}
+  .admin h1{font-family:'Space Grotesk',sans-serif;}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);}
+  th{background:var(--paper);font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+
+  .admin-login{justify-content:center;padding:32px 20px;}
+  .login-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:380px;width:100%;padding:32px 28px;}
+  .login-card h1{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0 0 4px;}
+  .login-card p.sub{color:var(--ink-soft);font-size:13.5px;margin:0 0 20px;}
+  .login-card input{width:100%;padding:12px 14px;font-size:15px;font-family:'Source Serif 4',serif;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-bottom:12px;}
+  .login-card input:focus{outline:none;border-color:var(--accent);}
+  .login-error{color:var(--alert);font-size:13px;margin-top:2px;min-height:16px;}
+
+  .admin-detail{padding:24px 16px 60px;align-items:stretch;}
+  .detail-wrap{max-width:760px;margin:0 auto;width:100%;}
+  .back-link{background:none;border:none;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--accent);cursor:pointer;padding:0;margin-bottom:16px;font-weight:600;}
+  .paper-header{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px;}
+  .paper-header .pname{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;}
+  .paper-header .pmeta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-top:4px;}
+  .paper-header .stat-grid{margin-top:16px;}
+  .section-block-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);}
+  .review-qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+  .review-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:8px;}
+  .review-tag.correct{background:var(--accent-soft);color:var(--accent);}
+  .review-tag.wrong{background:var(--alert-soft);color:var(--alert);}
+  .review-tag.skipped{background:var(--paper);color:var(--ink-soft);border:1px solid var(--line);}
+  .ropt{padding:9px 12px;border-radius:8px;font-size:14.5px;margin-bottom:4px;border:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+  .ropt.correct-answer{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600;}
+  .ropt.wrong-given{background:var(--alert-soft);border-color:var(--alert);color:var(--alert);font-weight:600;}
+  .ropt-mark{font-family:'IBM Plex Mono',monospace;font-size:11px;}
+  table tr{cursor:pointer;}
+  table tr:hover td{background:var(--accent-soft);}
+
+  .hidden{display:none !important;}
+  @media (max-width:480px){
+    .ticket-top,.ticket-bottom{padding-left:20px;padding-right:20px;}
+    .score-num{font-size:44px;}
+    .sect-row{flex-wrap:wrap;}
+    .sect-meta{text-align:left;width:100%;margin-left:32px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<div id="screen-landing" class="screen landing">
+  <div class="ticket">
+    <div class="ticket-top">
+      <div class="eyebrow">Admit Ticket · No. PA-2026</div>
+      <h1>LogicWeed Aptitude Mock Test</h1>
+      <p class="sub">5 timed sections covering Maths, Logical Reasoning, General Programming, MySQL and Programming Output Guessing. Each section auto-submits when its own clock ends.</p>
+    </div>
+    <div class="perforation"></div>
+    <div class="ticket-bottom">
+      <div class="meta-row">
+        <div>TOTAL TIME<span id="metaTotalTime">120 min</span></div>
+        <div>QUESTIONS<span id="metaTotalQ">100</span></div>
+        <div>MARKING<span>+2 / −0.25</span></div>
+      </div>
+      <label class="field-label" for="studentName">Enter your full name</label>
+      <input type="text" id="studentName" placeholder="e.g. Priya Sharma" autocomplete="off">
+      <button class="btn btn-primary" id="startBtn" onclick="goToInstructions()">Continue</button>
+      <div class="warn-note">⚠️ Do not refresh or close this tab once a section starts — that section's timer cannot be recovered. Each section auto-submits the moment its time runs out and moves you to the next one.</div>
+      <button class="admin-access-link" onclick="showAdminLogin()">· admin ·</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INSTRUCTIONS ============ -->
+<div id="screen-instructions" class="screen instructions hidden">
+  <div class="instr-card">
+    <div class="instr-head">
+      <div class="eyebrow">Before you begin</div>
+      <h1>Exam structure &amp; instructions</h1>
+      <p>You will go through 5 sections, one at a time. Each section has its own timer. Clicking "Next" submits the current section's answers and moves you forward — you cannot go back. If a section's time runs out, it auto-submits and the next section begins automatically.</p>
+    </div>
+    <div class="instr-body" id="instrSectionList"></div>
+  </div>
+  <div style="max-width:640px;width:100%;padding:0 0 40px;">
+    <button class="btn btn-primary" onclick="beginSection(0)">Next — Start Section 1</button>
+  </div>
+</div>
+
+<!-- ============ LANGUAGE PICKER (before Section 5) ============ -->
+<div id="screen-langpick" class="screen langpick hidden">
+  <div class="lang-card">
+    <div class="eyebrow">Section 5 of 5</div>
+    <h1>Programming Output Guessing</h1>
+    <p class="sub">Choose one language. You'll get 20 output-guessing questions in that language, with a 25:00 timer. This section auto-submits your final exam when the timer ends.</p>
+    <label class="field-label" for="langSelect">Select language</label>
+    <select id="langSelect" class="field-select">
+      <option value="Python">Python</option>
+      <option value="Java">Java</option>
+      <option value="C">C</option>
+      <option value="JavaScript">JavaScript</option>
+    </select>
+    <button class="btn btn-primary" onclick="startSection5()">Start Section 5 — Timer Begins Immediately</button>
+  </div>
+</div>
+
+<!-- ============ EXAM ============ -->
+<div id="screen-exam" class="screen hidden" style="align-items:stretch;">
+  <div class="exam-header">
+    <div class="exam-header-inner">
+      <div class="cand-info">
+        <div class="name" id="examCandName">—</div>
+        <span class="section-pill" id="examSectionPill">Section 1</span>
+        <div class="progress" id="examProgress">0 / 20 answered</div>
+      </div>
+      <div class="timer-badge mono" id="timerBadge">30:00</div>
+    </div>
+  </div>
+  <div class="exam-body" id="examBody"></div>
+  <div class="submit-bar">
+    <div class="submit-bar-inner">
+      <span class="answered-count" id="answeredCountBar">0 / 20 answered</span>
+      <button class="btn btn-next-section" id="sectionActionBtn" onclick="manualAdvance()">Next Section</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESULT ============ -->
+<div id="screen-result" class="screen result hidden">
+  <div class="result-card">
+    <div class="eyebrow" style="text-align:left;">Submitted</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:6px 0 10px;">Your paper has been submitted ✓</h1>
+    <p id="resultSaveNote" style="font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0;">All 5 sections have been recorded successfully.</p>
+
+    <div class="score-num" id="resultScoreNum">—</div>
+    <div class="score-label">Final Score</div>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="n" id="resultCorrectN">0</div><div class="l">Correct</div></div>
+      <div class="stat"><div class="n" id="resultWrongN">0</div><div class="l">Wrong</div></div>
+      <div class="stat"><div class="n" id="resultSkippedN">0</div><div class="l">Skipped</div></div>
+    </div>
+
+    <button class="btn btn-primary" onclick="viewMyPaper()">View Full Answer Sheet</button>
+  </div>
+</div>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<div id="screen-admin-login" class="screen admin-login hidden">
+  <div class="login-card">
+    <div class="eyebrow">Admin Access</div>
+    <h1>Sign in to view results</h1>
+    <p class="sub">Restricted — students cannot access this area.</p>
+    <input type="text" id="adminUser" placeholder="Username" autocomplete="off">
+    <input type="password" id="adminPass" placeholder="Password" autocomplete="off">
+    <div class="login-error" id="loginError"></div>
+    <button class="btn btn-primary" style="margin-top:6px;" onclick="checkAdminLogin()">Login</button>
+  </div>
+</div>
+
+<!-- ============ ADMIN LIST ============ -->
+<div id="screen-admin" class="screen admin hidden">
+  <div class="admin-wrap">
+    <div class="toolbar">
+      <h1 style="margin:0;font-size:22px;">Results Dashboard</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="publishToggleBtn" style="width:auto;margin:0;padding:10px 18px;font-size:13px;background:var(--alert);" onclick="togglePublish()">Loading…</button>
+        <button class="btn btn-primary" style="width:auto;margin:0;padding:10px 18px;font-size:13px;" onclick="exportCSV()">⬇ Export as CSV (Excel)</button>
+      </div>
+    </div>
+    <p class="mono" style="color:var(--ink-soft);font-size:11.5px;margin:-8px 0 14px;">Click any row to view that student's full answered paper, section by section.</p>
+    <div id="adminTableWrap"><p class="mono" style="color:var(--ink-soft);">Loading submissions…</p></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DETAIL / FULL PAPER (shared by admin + student self-view) ============ -->
+<div id="screen-admin-detail" class="screen admin-detail hidden">
+  <div class="detail-wrap">
+    <button class="back-link" id="paperBackBtn" onclick="backToList()">← Back to Results Dashboard</button>
+    <div id="paperWrap"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   QUESTION BANKS
+   ========================================================= */
+const MATHS = [
+{t:"A sum of ₹8,000 is invested at 10% p.a. compound interest for 2 years. What is the amount?",o:["₹9,600","₹9,680","₹9,760","₹9,840"],c:1},
+{t:"A can complete a work in 12 days and B in 18 days. Working together, they complete it in:",o:["7.5 days","8 days","9 days","7.2 days"],c:3},
+{t:"If x : y = 5 : 7 and y : z = 14 : 9, then x : z is:",o:["10 : 9","5 : 9","10 : 7","9 : 10"],c:0},
+{t:"A train 180 m long crosses a pole in 9 seconds. Its speed is:",o:["60 km/h","80 km/h","72 km/h","90 km/h"],c:2},
+{t:"The average of 8 numbers is 24. If one number 32 is replaced by 48, the new average is:",o:["25","26","27","28"],c:1},
+{t:"A shopkeeper marks an article 40% above cost and gives 15% discount. His profit is:",o:["19%","21%","25%","17%"],c:0},
+{t:"The remainder when 7^103 is divided by 6 is:",o:["3","5","0","1"],c:3},
+{t:"If 20% of A = 30% of B and B = 80, A equals:",o:["100","90","120","160"],c:2},
+{t:"A mixture contains milk and water in ratio 5:2. If 14 L water is added, ratio becomes 5:4. Initial quantity of milk is:",o:["35 L","30 L","40 L","42 L"],c:0},
+{t:"A person travels 60 km at 40 km/h and returns at 60 km/h. Average speed is:",o:["50 km/h","48 km/h","52 km/h","45 km/h"],c:1},
+{t:"The HCF of 252 and 198 is:",o:["12","36","9","18"],c:3},
+{t:"If 3x − 7 = 2x + 9, x is:",o:["14","15","16","17"],c:2},
+{t:"A number is increased by 25% and then decreased by 20%. Net change is:",o:["5% increase","0%","5% decrease","10% increase"],c:1},
+{t:"The probability of drawing an ace from a standard 52-card deck is:",o:["1/13","1/4","4/13","1/52"],c:0},
+{t:"If the selling price of 15 articles equals the cost price of 18 articles, profit percent is:",o:["15%","18%","20%","25%"],c:2},
+{t:"A pipe fills a tank in 20 min and another empties it in 30 min. If both are opened, tank fills in:",o:["50 min","75 min","10 min","60 min"],c:3},
+{t:"The least number which leaves remainder 5 when divided by 12, 18 and 24 is:",o:["77","72","75","65"],c:0},
+{t:"A man spends 75% of his income. If income rises 20% and expenditure rises 10%, savings rise by:",o:["40%","30%","50%","60%"],c:2},
+{t:"If log10(1000) = x, then x is:",o:["2","10","100","3"],c:3},
+{t:"Two numbers are in ratio 3:5 and their sum is 64. Larger number is:",o:["36","40","32","24"],c:1}
+];
+
+const LOGICAL = [
+{t:"Find the next number: 3, 8, 15, 24, 35, ?",o:["46","47","48","50"],c:2},
+{t:"If CODE is written as DPEF, how is LOGIC written?",o:["MPHJD","MPHIC","KNFHB","NPHJD"],c:0},
+{t:"A is brother of B. B is sister of C. C is father of D. A is D's:",o:["Father","Brother","Cousin","Uncle"],c:3},
+{t:"A person walks 8 km north, 6 km east, 8 km south and 2 km west. Distance from start is:",o:["6 km","4 km","8 km","2 km"],c:1},
+{t:"Choose the odd one out:",o:["Triangle","Square","Circle","Rectangle"],c:2},
+{t:"If all roses are flowers and some flowers fade, which conclusion is definitely true?",o:["All flowers are roses","Some roses fade","No rose fades","All roses are flowers"],c:3},
+{t:"Arrange: 1. Interview 2. Application 3. Selection 4. Joining 5. Offer",o:["2,3,5,1,4","2,5,3,1,4","3,2,5,1,4","2,3,1,5,4"],c:3},
+{t:"Find missing: AZ, BY, CX, DW, ?",o:["EU","EV","FV","EW"],c:1},
+{t:"If SOUTH is coded as 12345 and NORTH as 67845, common letter code is:",o:["4","1","8","5"],c:3},
+{t:"Five people P,Q,R,S,T sit in a row. P is left of Q, R is right of Q, S is left of P, T is right of R. Middle person is:",o:["P","R","Q","S"],c:2},
+{t:"Statement: Some books are pens. All pens are blue. Conclusion:",o:["All books are blue","Some books are blue","No books are blue","All blue things are books"],c:1},
+{t:"Find next: 2, 6, 12, 20, 30, ?",o:["42","40","44","46"],c:0},
+{t:"If MONDAY is coded NPOEBZ, then FRIDAY is:",o:["GQJEBZ","GSJDAY","GSJEBZ","FRJEBZ"],c:2},
+{t:"A clock shows 3:15. Angle between hands is:",o:["0°","15°","22.5°","7.5°"],c:3},
+{t:"Which word cannot be formed from COMPUTER?",o:["MUTE","TRUCK","CORE","ROPE"],c:1},
+{t:"If today is Wednesday, what day will it be after 100 days?",o:["Thursday","Saturday","Friday","Sunday"],c:2},
+{t:"A, B, C, D have different heights. A taller than B, C shorter than B, D taller than A. Tallest is:",o:["D","A","B","C"],c:0},
+{t:"Complete: Book : Reading :: Fork : ?",o:["Writing","Cooking","Cutting","Eating"],c:3},
+{t:"If 4 → 20, 6 → 42, 8 → 72, then 10 → ?",o:["100","120","110","90"],c:2},
+{t:"A cube has how many edges?",o:["8","12","6","10"],c:1}
+];
+
+const GENPROG = [
+{t:"Which OOP principle hides internal implementation details?",o:["Inheritance","Polymorphism","Abstraction","Encapsulation"],c:2},
+{t:"Which data structure follows LIFO?",o:["Queue","Stack","Array","Heap"],c:1},
+{t:"Time complexity of binary search on a sorted array is:",o:["O(n)","O(n log n)","O(log n)","O(1)"],c:2},
+{t:"Which is not a primitive type in Java?",o:["String","int","char","boolean"],c:0},
+{t:"Which keyword prevents a Java method from being overridden?",o:["static","private","const","final"],c:3},
+{t:"Which SQL command is used to remove a table definition?",o:["DELETE","REMOVE","DROP","CLEAR"],c:2},
+{t:"Which HTTP status code means 'Not Found'?",o:["401","404","403","500"],c:1},
+{t:"Which concept allows same interface with different implementations?",o:["Polymorphism","Encapsulation","Compilation","Serialization"],c:0},
+{t:"Which memory is typically fastest?",o:["RAM","SSD","Cache","HDD"],c:2},
+{t:"Which algorithm is commonly used for shortest paths with non-negative weights?",o:["DFS","Kruskal","Binary Search","Dijkstra"],c:3},
+{t:"What does API commonly stand for?",o:["Applied Program Integration","Application Programming Interface","Application Process Input","Advanced Programming Instruction"],c:1},
+{t:"Which is a version-control system?",o:["Docker","Jenkins","Git","Maven"],c:2},
+{t:"Which data structure is best suited for BFS?",o:["Queue","Stack","Tree","Heap"],c:0},
+{t:"Which phase converts source code into machine/target code?",o:["Execution","Debugging","Testing","Compilation"],c:3},
+{t:"Which principle says a class should have one reason to change?",o:["Open/Closed Principle","Liskov Principle","Single Responsibility Principle","Dependency Inversion"],c:2},
+{t:"Which operator is commonly used for logical AND in C/Java/JS?",o:["&","&&","||","!"],c:1},
+{t:"Which protocol is connection-oriented?",o:["UDP","IP","DNS","TCP"],c:3},
+{t:"Which structure stores key-value pairs conceptually?",o:["Hash map","Stack","Queue","Array"],c:0},
+{t:"Which is generally used to prevent SQL injection?",o:["String concatenation","Parameterized queries","Plain text passwords","Disabling indexes"],c:1},
+{t:"Which testing checks individual units/components?",o:["Load testing","System testing","Unit testing","Acceptance testing"],c:2}
+];
+
+const MYSQL = [
+{t:"Which clause filters rows before grouping?",o:["HAVING","WHERE","GROUP BY","ORDER BY"],c:1},
+{t:"Which clause filters groups after GROUP BY?",o:["WHERE","FILTER","HAVING","ORDER BY"],c:2},
+{t:"Which command retrieves data?",o:["FETCH","GET","OPEN","SELECT"],c:3},
+{t:"Which keyword removes duplicate rows from SELECT output?",o:["DISTINCT","UNIQUE","DIFFERENT","ONLY"],c:0},
+{t:"Which aggregate function returns number of rows?",o:["SUM()","TOTAL()","COUNT()","ROWS()"],c:2},
+{t:"Which JOIN returns matching rows from both tables?",o:["LEFT JOIN","INNER JOIN","FULL JOIN","CROSS JOIN"],c:1},
+{t:"Which command changes existing records?",o:["ALTER","MODIFY","CHANGE","UPDATE"],c:3},
+{t:"Which command adds a new row?",o:["ADD","APPEND","INSERT","CREATE"],c:2},
+{t:"Which constraint uniquely identifies each row?",o:["PRIMARY KEY","FOREIGN KEY","CHECK","DEFAULT"],c:0},
+{t:"Which constraint prevents NULL values?",o:["UNIQUE","PRIMARY","CHECK","NOT NULL"],c:3},
+{t:"Which clause sorts results?",o:["SORT BY","ORDER BY","GROUP BY","ARRANGE"],c:1},
+{t:"Which keyword sorts descending?",o:["DESC","DOWN","REVERSE","DESCENDING"],c:0},
+{t:"Which function returns the maximum value?",o:["TOP()","HIGH()","MAX()","UPPER()"],c:2},
+{t:"Which function calculates average?",o:["MEAN()","AVERAGE()","MID()","AVG()"],c:3},
+{t:"Which command changes table structure?",o:["UPDATE TABLE","ALTER TABLE","CHANGE TABLE","EDIT TABLE"],c:1},
+{t:"Which statement deletes selected rows?",o:["DROP FROM","REMOVE ROW","DELETE FROM","CLEAR FROM"],c:2},
+{t:"Which statement removes all rows but keeps table structure?",o:["TRUNCATE TABLE","DROP TABLE","DELETE TABLE","REMOVE TABLE"],c:0},
+{t:"Which operator checks a range of values?",o:["RANGE","WITHIN","INRANGE","BETWEEN"],c:3},
+{t:"Which operator matches a pattern?",o:["MATCHES","PATTERN","LIKE","SIMILAR"],c:2},
+{t:"Which keyword combines results of two SELECT queries?",o:["JOIN","UNION","MERGE","COMBINE"],c:1}
+];
+
+/* Section 5 — Programming Output Guessing, 20 Qs per language */
+const PROG_OUTPUT = {
+Java: [
+{t:"Predict the output:",code:"int x=5;\nSystem.out.println(x++ + ++x);",o:["11","10","12","13"],c:2},
+{t:"Predict the output:",code:"int a=10;\nif(a++>10) System.out.print(\"A\");\nelse System.out.print(a);",o:["11","10","A","B"],c:0},
+{t:"Predict the output:",code:"String s=\"Java\";\nSystem.out.println(s.substring(1,3));",o:["ava","Ja","va","av"],c:3},
+{t:"Predict the output:",code:"int[] a={2,4,6};\nSystem.out.println(a[0]+a[2]);",o:["8","10","6","12"],c:0},
+{t:"Predict the output:",code:"System.out.println(10/3);",o:["3.33","4","3","2"],c:2},
+{t:"Predict the output:",code:"boolean b=true;\nSystem.out.println(!b);",o:["true","0","error","false"],c:3},
+{t:"Predict the output:",code:"String a=\"Hi\";\nString b=new String(\"Hi\");\nSystem.out.println(a==b);",o:["false","true","Hi","error"],c:0},
+{t:"Predict the output:",code:"int x=3;\nSystem.out.println(x*2+1);",o:["9","7","8","6"],c:1},
+{t:"Predict the output:",code:"for(int i=1;i<=3;i++) System.out.print(i);",o:["0123","321","1234","123"],c:3},
+{t:"Predict the output:",code:"int x=0;\nwhile(x<3){x++;}\nSystem.out.println(x);",o:["2","4","3","0"],c:2},
+{t:"Predict the output:",code:"System.out.println(Math.max(4,7));",o:["4","7","11","3"],c:1},
+{t:"Predict the output:",code:"String s=\"abc\";\nSystem.out.println(s.length());",o:["3","2","4","0"],c:0},
+{t:"Predict the output:",code:"int x=5;\nSystem.out.println(x>3 && x<5);",o:["true","5","false","error"],c:2},
+{t:"Predict the output:",code:"System.out.println(\"A\"+1+2);",o:["3A","A3","12A","A12"],c:3},
+{t:"Predict the output:",code:"System.out.println(1+2+\"3\");",o:["123","33","6","15"],c:1},
+{t:"Predict the output:",code:"int a=5;\na+=3;\nSystem.out.println(a);",o:["15","5","8","2"],c:2},
+{t:"Predict the output:",code:"System.out.println(7%3);",o:["1","2","3","0"],c:0},
+{t:"Predict the output:",code:"int x=2;\nswitch(x){\n  case 1: System.out.print(\"A\"); break;\n  case 2: System.out.print(\"B\");\n}",o:["A","AB","error","B"],c:3},
+{t:"Predict the output:",code:"String s=\"hello\";\nSystem.out.println(s.charAt(4));",o:["l","e","o","h"],c:2},
+{t:"Predict the output:",code:"System.out.println(3==3.0);",o:["false","true","error","3.0"],c:1}
+],
+Python: [
+{t:"Predict the output:",code:"x=5\nprint(x+2*3)",o:["21","15","13","11"],c:3},
+{t:"Predict the output:",code:"print(10//3)",o:["3.33","3","4","1"],c:1},
+{t:"Predict the output:",code:"print(10%3)",o:["0","2","1","3"],c:2},
+{t:"Predict the output:",code:"s='Python'\nprint(s[1:4])",o:["yth","Pyt","tho","yt"],c:0},
+{t:"Predict the output:",code:"a=[1,2,3]\na.append(4)\nprint(len(a))",o:["3","5","1","4"],c:3},
+{t:"Predict the output:",code:"print(bool([]))",o:["True","[]","False","0"],c:2},
+{t:"Predict the output:",code:"x=[1,2,3]\nprint(x[-1])",o:["1","3","2","-1"],c:1},
+{t:"Predict the output:",code:"print('A'*3)",o:["AAA","A3","3A","AAA3"],c:0},
+{t:"Predict the output:",code:"x=5\nx+=2\nprint(x)",o:["10","5","7","12"],c:2},
+{t:"Predict the output:",code:"print(2**3)",o:["6","9","5","8"],c:3},
+{t:"Predict the output:",code:"a=[1,2]\na.extend([3,4])\nprint(a)",o:["[1,2,[3,4]]","[1, 2, 3, 4]","[3,4,1,2]","[1,2]"],c:1},
+{t:"Predict the output:",code:"print('hello'.upper())",o:["Hello","hello","HELLO","ERROR"],c:2},
+{t:"Predict the output:",code:"x={1,2,2,3}\nprint(len(x))",o:["3","4","2","1"],c:0},
+{t:"Predict the output:",code:"print(list(range(2,6)))",o:["[2,3,4,5,6]","[1,2,3,4,5]","[2,6]","[2, 3, 4, 5]"],c:3},
+{t:"Predict the output:",code:"a=10\nprint(a>5 and a<10)",o:["True","10","False","None"],c:2},
+{t:"Predict the output:",code:"print(5==5.0)",o:["False","True","5.0","Error"],c:1},
+{t:"Predict the output:",code:"x='abc'\nprint(x[::-1])",o:["abc","bac","error","cba"],c:3},
+{t:"Predict the output:",code:"d={'a':1,'b':2}\nprint(d['b'])",o:["2","1","b","None"],c:0},
+{t:"Predict the output:",code:"print(len('Aptitude'))",o:["7","8","9","10"],c:1},
+{t:"Predict the output:",code:"a=[1,2,3]\nprint(sum(a))",o:["5","7","6","123"],c:2}
+],
+C: [
+{t:"Predict the output:",code:"int x=5;\nprintf(\"%d\", x++);",o:["6","5","4","0"],c:1},
+{t:"Predict the output:",code:"printf(\"%d\", 10/3);",o:["3.33","4","0","3"],c:3},
+{t:"Predict the output:",code:"printf(\"%d\", 10%3);",o:["1","0","2","3"],c:0},
+{t:"Predict the output:",code:"int a=2;\nprintf(\"%d\", a*3+1);",o:["8","9","7","6"],c:2},
+{t:"Predict the output:",code:"int x=5;\nx+=2;\nprintf(\"%d\",x);",o:["10","7","5","3"],c:1},
+{t:"Predict the output:",code:"printf(\"%d\", sizeof(char));",o:["1","2","4","8"],c:0},
+{t:"Predict the output:",code:"int a[3]={1,2,3};\nprintf(\"%d\",a[1]);",o:["1","3","0","2"],c:3},
+{t:"Predict the output:",code:"for(int i=0;i<3;i++) printf(\"%d\",i);",o:["123","210","012","0123"],c:2},
+{t:"Predict the output:",code:"int x=10;\nif(x>5) printf(\"A\"); else printf(\"B\");",o:["A","B","AB","error"],c:0},
+{t:"Predict the output:",code:"printf(\"%d\", 3==3);",o:["0","1","3","true"],c:1},
+{t:"Predict the output:",code:"int x=2;\nprintf(\"%d\", ++x);",o:["2","1","4","3"],c:3},
+{t:"Predict the output:",code:"printf(\"%d\", 5>7);",o:["1","5","0","error"],c:2},
+{t:"Predict the output:",code:"int x=4;\nprintf(\"%d\", x%2);",o:["1","0","2","4"],c:1},
+{t:"Predict the output:",code:"char c='A';\nprintf(\"%c\", c+2);",o:["C","A","B","D"],c:0},
+{t:"Predict the output:",code:"int a=5,b=2;\nprintf(\"%d\", a/b);",o:["2.5","3","2","1"],c:2},
+{t:"Predict the output:",code:"printf(\"%d\", !0);",o:["0","-1","error","1"],c:3},
+{t:"Predict the output:",code:"int x=3;\nwhile(x>0){printf(\"%d\",x); x--;}",o:["321","123","210","332"],c:0},
+{t:"Predict the output:",code:"int a=1;\nprintf(\"%d\", a++ + 2);",o:["4","2","3","1"],c:2},
+{t:"Predict the output:",code:"printf(\"%d\", 2+3*4);",o:["20","24","10","14"],c:3},
+{t:"Predict the output:",code:"int x=5;\nprintf(\"%d\", x==5);",o:["0","1","5","true"],c:1}
+],
+JavaScript: [
+{t:"Predict the output:",code:"let x=5;\nconsole.log(x++ + ++x);",o:["12","11","10","13"],c:0},
+{t:"Predict the output:",code:"console.log(10/3);",o:["3","3.33","3.3333333333333335","4"],c:2},
+{t:"Predict the output:",code:"console.log(10%3);",o:["0","1","2","3"],c:1},
+{t:"Predict the output:",code:"console.log('5'+2);",o:["7","3","NaN","52"],c:3},
+{t:"Predict the output:",code:"console.log(5+2+'3');",o:["73","10","523","53"],c:0},
+{t:"Predict the output:",code:"console.log(typeof null);",o:["null","object","undefined","number"],c:1},
+{t:"Predict the output:",code:"console.log([] == false);",o:["false","0","true","undefined"],c:2},
+{t:"Predict the output:",code:"console.log(2==='2');",o:["true","2","error","false"],c:3},
+{t:"Predict the output:",code:"let a=[1,2,3];\na.push(4);\nconsole.log(a.length);",o:["3","4","5","1"],c:1},
+{t:"Predict the output:",code:"console.log('hello'.toUpperCase());",o:["HELLO","Hello","hello","ERROR"],c:0},
+{t:"Predict the output:",code:"console.log(Boolean(0));",o:["true","0","false","null"],c:2},
+{t:"Predict the output:",code:"console.log(!!'0');",o:["false","0","undefined","true"],c:3},
+{t:"Predict the output:",code:"console.log([1,2,3].map(x=>x*2).join('-'));",o:["2-4-6","246","1-2-3","4-6-8"],c:0},
+{t:"Predict the output:",code:"console.log(3 + true);",o:["3true","4","NaN","true"],c:1},
+{t:"Predict the output:",code:"console.log(null == undefined);",o:["false","null","error","true"],c:3},
+{t:"Predict the output:",code:"console.log(null === undefined);",o:["true","0","false","error"],c:2},
+{t:"Predict the output:",code:"console.log('5' - 2);",o:["52","3","NaN","7"],c:1},
+{t:"Predict the output:",code:"console.log(Math.floor(4.9));",o:["4","5","4.9","3"],c:0},
+{t:"Predict the output:",code:"let x=10;\nconsole.log(x>5 && x<10);",o:["true","10","undefined","false"],c:0},
+{t:"Predict the output:",code:"console.log([1,2,3].slice(1));",o:["[1,2]","[1,2,3]","[2,3]","3"],c:2}
+]
+};
+
+/* =========================================================
+   SECTION DEFINITIONS
+   ========================================================= */
+const SECTIONS = [
+  {key:"maths", name:"Maths / Quantitative Aptitude", minutes:30, questions: MATHS},
+  {key:"logical", name:"Logical Reasoning", minutes:25, questions: LOGICAL},
+  {key:"genprog", name:"General Programming", minutes:20, questions: GENPROG},
+  {key:"mysql", name:"MySQL", minutes:20, questions: MYSQL},
+  {key:"progoutput", name:"Programming Output Guessing", minutes:25, questions: null} // filled after language pick
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let candidateName = "";
+let currentSectionIdx = -1;
+let currentAnswers = [];
+let timeLeft = 0;
+let timerInterval = null;
+let selectedLanguage = null;
+let autoAdvanceInFlight = false;
+
+const sectionResults = []; // filled as each section completes
+
+/* =========================================================
+   LANDING -> INSTRUCTIONS
+   ========================================================= */
+function totalTimeMinutes(){
+  return SECTIONS.reduce((sum,s)=>sum+s.minutes,0);
+}
+function totalQuestions(){
+  // section 5 count is always 20 regardless of language
+  return SECTIONS.reduce((sum,s)=> sum + (s.questions ? s.questions.length : 20), 0);
+}
+
+document.getElementById('metaTotalTime').textContent = totalTimeMinutes() + ' min';
+document.getElementById('metaTotalQ').textContent = totalQuestions();
+
+function goToInstructions(){
+  const nameInput = document.getElementById('studentName');
+  candidateName = nameInput.value.trim();
+  if(!candidateName){
+    nameInput.style.borderColor = 'var(--alert)';
+    nameInput.focus();
+    return;
+  }
+  renderInstructions();
+  document.getElementById('screen-landing').classList.add('hidden');
+  document.getElementById('screen-instructions').classList.remove('hidden');
+}
+
+function renderInstructions(){
+  const wrap = document.getElementById('instrSectionList');
+  let rows = SECTIONS.map((s, i) => {
+    const qCount = s.questions ? s.questions.length : 20;
+    const marks = qCount * 2;
+    const extra = s.key === 'progoutput' ? ' (choose Python / Java / C / JavaScript)' : '';
+    return `
+      <div class="sect-row">
+        <span class="sect-num">${i+1}</span>
+        <span class="sect-name">${s.name}${extra}</span>
+        <span class="sect-meta">${s.minutes}:00 min<br>${qCount} Qs · ${marks} marks</span>
+      </div>
+    `;
+  }).join('');
+  const totalMarks = SECTIONS.reduce((sum,s)=> sum + (s.questions ? s.questions.length : 20) * 2, 0);
+  wrap.innerHTML = rows + `
+    <div class="instr-summary">
+      <div>TOTAL TIME<b>${totalTimeMinutes()} min</b></div>
+      <div>TOTAL QUESTIONS<b>${totalQuestions()}</b></div>
+      <div>TOTAL MARKS<b>${totalMarks}</b></div>
+    </div>
+    <ul class="instr-rules">
+      <li>Each section has its own timer, shown at the top right during that section.</li>
+      <li>Marking: +2 for every correct answer, −0.25 for every wrong answer, 0 for unattempted.</li>
+      <li>Clicking "Next Section" submits your current answers immediately and moves you forward — this cannot be undone.</li>
+      <li>If a section's timer hits zero, it auto-submits and the next section starts on its own.</li>
+      <li>In Section 5 you will first choose a language, then answer 20 output-guessing questions in it.</li>
+      <li>The last section shows a "Submit Exam" button instead of "Next Section".</li>
+    </ul>
+  `;
+}
+
+/* =========================================================
+   BEGIN / RUN A SECTION
+   ========================================================= */
+function beginSection(idx){
+  currentSectionIdx = idx;
+  const section = SECTIONS[idx];
+
+  // Section 5 needs a language chosen first
+  if(section.key === 'progoutput' && !section.questions){
+    document.getElementById('screen-instructions').classList.add('hidden');
+    document.getElementById('screen-exam').classList.add('hidden');
+    document.getElementById('screen-langpick').classList.remove('hidden');
+    return;
+  }
+
+  launchSectionTimer(idx);
+}
+
+function startSection5(){
+  const lang = document.getElementById('langSelect').value;
+  selectedLanguage = lang;
+  SECTIONS[4].questions = PROG_OUTPUT[lang];
+  document.getElementById('screen-langpick').classList.add('hidden');
+  launchSectionTimer(4);
+}
+
+function launchSectionTimer(idx){
+  const section = SECTIONS[idx];
+  currentAnswers = new Array(section.questions.length).fill(null);
+  timeLeft = section.minutes * 60;
+  autoAdvanceInFlight = false;
+
+  document.getElementById('screen-instructions').classList.add('hidden');
+  document.getElementById('screen-langpick').classList.add('hidden');
+  document.getElementById('screen-exam').classList.remove('hidden');
+
+  document.getElementById('examCandName').textContent = candidateName;
+  document.getElementById('examSectionPill').textContent = `Section ${idx+1} of ${SECTIONS.length} — ${section.name}${section.key==='progoutput' ? ' ('+selectedLanguage+')' : ''}`;
+
+  const actionBtn = document.getElementById('sectionActionBtn');
+  const isLast = idx === SECTIONS.length - 1;
+  actionBtn.textContent = isLast ? 'Submit Exam' : 'Next Section';
+  actionBtn.className = isLast ? 'btn btn-submit' : 'btn btn-next-section';
+
+  renderQuestions(section.questions);
+  updateProgress(section.questions.length);
+  updateTimerDisplay();
+  timerInterval = setInterval(tick, 1000);
+}
+
+/* ---------- Render Questions ---------- */
+function renderQuestions(questions){
+  const body = document.getElementById('examBody');
+  body.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    let codeHtml = q.code ? `<pre>${escapeHtml(q.code)}</pre>` : '';
+    card.innerHTML = `
+      <div class="qnum">QUESTION ${qi+1} OF ${questions.length}</div>
+      <div class="qtext">${escapeHtml(q.t)}${codeHtml}</div>
+      <div class="opts" id="opts-${qi}"></div>
+    `;
+    const optsWrap = card.querySelector('.opts');
+    q.o.forEach((optText, oi) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      label.id = `opt-${qi}-${oi}`;
+      label.innerHTML = `<input type="radio" name="q${qi}" value="${oi}"><span>${String.fromCharCode(65+oi)}) ${escapeHtml(optText)}</span>`;
+      label.querySelector('input').addEventListener('change', () => selectAnswer(qi, oi));
+      optsWrap.appendChild(label);
+    });
+    frag.appendChild(card);
+  });
+  body.appendChild(frag);
+}
+
+function selectAnswer(qi, oi){
+  currentAnswers[qi] = oi;
+  for(let i=0;i<4;i++){
+    const el = document.getElementById(`opt-${qi}-${i}`);
+    if(el) el.classList.toggle('selected', i===oi);
+  }
+  updateProgress(SECTIONS[currentSectionIdx].questions.length);
+}
+
+function updateProgress(total){
+  const answeredCount = currentAnswers.filter(a => a !== null).length;
+  const txt = `${answeredCount} / ${total} answered`;
+  document.getElementById('examProgress').textContent = txt;
+  document.getElementById('answeredCountBar').textContent = txt;
+}
+
+/* ---------- Timer ---------- */
+function tick(){
+  timeLeft--;
+  updateTimerDisplay();
+  if(timeLeft <= 0){
+    clearInterval(timerInterval);
+    finishCurrentSection(true);
+  }
+}
+function updateTimerDisplay(){
+  const m = Math.floor(Math.max(timeLeft,0)/60);
+  const s = Math.max(timeLeft,0)%60;
+  const str = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const badge = document.getElementById('timerBadge');
+  badge.textContent = str;
+  badge.classList.toggle('danger', timeLeft <= 60);
+}
+
+/* ---------- Manual Next / Submit button ---------- */
+function manualAdvance(){
+  const isLast = currentSectionIdx === SECTIONS.length - 1;
+  if(!isLast){
+    finishCurrentSection(false);
+    return;
+  }
+  const section = SECTIONS[currentSectionIdx];
+  const answeredCount = currentAnswers.filter(a => a !== null).length;
+  if(answeredCount < section.questions.length){
+    const proceed = confirm(`You have answered ${answeredCount} of ${section.questions.length} questions in this section. Submit the exam anyway?`);
+    if(!proceed) return;
+  }
+  finishCurrentSection(false);
+}
+
+/* ---------- Finish a section (auto or manual), then advance ---------- */
+function finishCurrentSection(wasAuto){
+  if(autoAdvanceInFlight) return;
+  autoAdvanceInFlight = true;
+  clearInterval(timerInterval);
+
+  const section = SECTIONS[currentSectionIdx];
+  let correct = 0, wrong = 0, unanswered = 0;
+  const responseDetail = section.questions.map((q, qi) => {
+    const given = currentAnswers[qi];
+    let status;
+    if(given === null){ unanswered++; status = 'unanswered'; }
+    else if(given === q.c){ correct++; status = 'correct'; }
+    else { wrong++; status = 'wrong'; }
+    return { q: qi+1, given: given === null ? null : String.fromCharCode(65+given), correct: String.fromCharCode(65+q.c), status };
+  });
+  const sectionScore = Math.round((correct * 2 - wrong * 0.25) * 100) / 100;
+
+  sectionResults.push({
+    key: section.key,
+    name: section.name,
+    language: section.key === 'progoutput' ? selectedLanguage : null,
+    minutesAllotted: section.minutes,
+    autoSubmitted: !!wasAuto,
+    correct, wrong, unanswered,
+    sectionScore,
+    responses: responseDetail
+  });
+
+  const isLast = currentSectionIdx === SECTIONS.length - 1;
+  if(isLast){
+    finalizeExam();
+  }else{
+    beginSection(currentSectionIdx + 1);
+  }
+}
+
+/* =========================================================
+   FINALIZE — submit whole exam record to backend
+   ========================================================= */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUWemmUSTKbT6SGE0ce3OtYzjNaGE_uR6-YqKhDuMeaI8B2eVD6viEbCzLy9jVEgn1/exec';
+
+async function apiPost(payload){
+  const res = await fetch(SCRIPT_URL, { method:'POST', body: JSON.stringify(payload) });
+  return await res.json();
+}
+async function apiGet(params){
+  const res = await fetch(`${SCRIPT_URL}?${params}`);
+  return await res.json();
+}
+
+async function finalizeExam(){
+  const totals = sectionResults.reduce((acc, s) => {
+    acc.correct += s.correct;
+    acc.wrong += s.wrong;
+    acc.unanswered += s.unanswered;
+    acc.finalScore += s.sectionScore;
+    return acc;
+  }, {correct:0, wrong:0, unanswered:0, finalScore:0});
+  totals.finalScore = Math.round(totals.finalScore * 100) / 100;
+
+  const record = {
+    name: candidateName,
+    submittedAt: new Date().toISOString(),
+    language: selectedLanguage,
+    autoSubmitted: sectionResults.some(s => s.autoSubmitted),
+    correct: totals.correct,
+    wrong: totals.wrong,
+    unanswered: totals.unanswered,
+    finalScore: totals.finalScore,
+    sections: sectionResults
+  };
+
+  // Keep this candidate's own record in memory so they can view their
+  // full answer sheet immediately, regardless of save/publish status.
+  window.__myRecord = record;
+
+  // Show the score summary on the result screen right away —
+  // this is computed locally and doesn't depend on the network call below.
+  document.getElementById('resultScoreNum').textContent = totals.finalScore;
+  document.getElementById('resultCorrectN').textContent = totals.correct;
+  document.getElementById('resultWrongN').textContent = totals.wrong;
+  document.getElementById('resultSkippedN').textContent = totals.unanswered;
+
+  try{
+    const res = await apiPost({ action:'submit', data: record });
+    if(!res || !res.ok) throw new Error('save failed');
+    document.getElementById('resultSaveNote').textContent = 'All 5 sections have been recorded successfully. Your score will be shared by the exam administrator once results are published — you don\'t need to do anything further.';
+  }catch(e){
+    document.getElementById('resultSaveNote').innerHTML = '⚠️ Aapka submission save nahi ho paya — internet check karke page reload na karein, admin se sampark karein.';
+  }
+
+  document.getElementById('screen-exam').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+/* =========================================================
+   FULL PAPER REVIEW — shared renderer used by both
+   the student's own "View Full Answer Sheet" and the
+   admin dashboard's "click row to view paper".
+   ========================================================= */
+function renderFullPaperHtml(r){
+  const header = `
+    <div class="paper-header">
+      <div class="pname">${escapeHtml(r.name)}</div>
+      <div class="pmeta">Submitted ${new Date(r.submittedAt).toLocaleString()} · ${r.autoSubmitted ? 'One or more sections auto-submitted (time up)' : 'All sections manually submitted'}${r.language ? ' · Section 5 language: '+escapeHtml(r.language) : ''}</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="n">${r.finalScore}</div><div class="l">FINAL SCORE</div></div>
+        <div class="stat"><div class="n">${r.correct}</div><div class="l">CORRECT</div></div>
+        <div class="stat"><div class="n">${r.wrong}</div><div class="l">WRONG</div></div>
+      </div>
+    </div>
+  `;
+
+  // Build overall wrong/skipped question-number summary across all sections
+  let overallWrongList = [];
+  let overallSkippedList = [];
+  (r.sections || []).forEach(sec => {
+    sec.responses.forEach((resp, qi) => {
+      const tag = `${sec.name}${sec.language ? ' ('+sec.language+')' : ''} Q${qi+1}`;
+      if(resp.status === 'wrong') overallWrongList.push(tag);
+      if(resp.status === 'unanswered') overallSkippedList.push(tag);
+    });
+  });
+  const wrongSummaryHtml = `
+    <div class="paper-header" style="margin-top:0;">
+      <div class="pname" style="font-size:15px;">Wrong &amp; Skipped Questions — Quick Reference</div>
+      <div class="pmeta" style="margin-top:8px;line-height:1.7;">
+        <b style="color:var(--alert);">✗ Wrong (${overallWrongList.length}):</b> ${overallWrongList.length ? escapeHtml(overallWrongList.join(', ')) : 'None'}<br>
+        <b style="color:var(--ink-soft);">— Skipped (${overallSkippedList.length}):</b> ${overallSkippedList.length ? escapeHtml(overallSkippedList.join(', ')) : 'None'}
+      </div>
+    </div>
+  `;
+
+  let bodyHtml = '';
+  (r.sections || []).forEach(sec => {
+    const secQuestions = getQuestionSetFor(sec);
+    const wrongQNums = sec.responses.filter(r2 => r2.status === 'wrong').map(r2 => 'Q'+r2.q);
+    const skippedQNums = sec.responses.filter(r2 => r2.status === 'unanswered').map(r2 => 'Q'+r2.q);
+    bodyHtml += `<div class="section-block-title">${escapeHtml(sec.name)}${sec.language ? ' — '+escapeHtml(sec.language) : ''} <span class="mono" style="color:var(--ink-soft);font-weight:400;font-size:11.5px;">(${sec.correct} correct · ${sec.wrong} wrong · ${sec.unanswered} skipped · ${sec.sectionScore} marks${sec.autoSubmitted ? ' · auto-submitted' : ''})</span></div>`;
+    bodyHtml += `<p class="mono" style="font-size:11.5px;color:var(--ink-soft);margin:-4px 0 12px;">Wrong: ${wrongQNums.length ? escapeHtml(wrongQNums.join(', ')) : 'none'} &nbsp;·&nbsp; Skipped: ${skippedQNums.length ? escapeHtml(skippedQNums.join(', ')) : 'none'}</p>`;
+    bodyHtml += sec.responses.map((resp, qi) => {
+      const q = secQuestions[qi];
+      if(!q) return '';
+      const givenLetter = resp.given;
+      const correctLetter = resp.correct;
+      let tagHtml;
+      if(resp.status === 'correct') tagHtml = '<span class="review-tag correct">✓ Correct</span>';
+      else if(resp.status === 'wrong') tagHtml = '<span class="review-tag wrong">✗ Wrong</span>';
+      else tagHtml = '<span class="review-tag skipped">— Not Answered</span>';
+
+      const codeHtml = q.code ? `<pre>${escapeHtml(q.code)}</pre>` : '';
+      const optsHtml = q.o.map((optText, oi) => {
+        const letter = String.fromCharCode(65+oi);
+        let cls = '';
+        let mark = '';
+        if(letter === correctLetter){ cls = 'correct-answer'; mark = 'CORRECT ANSWER'; }
+        if(letter === givenLetter && letter !== correctLetter){ cls = 'wrong-given'; mark = 'STUDENT ANSWER'; }
+        if(letter === givenLetter && letter === correctLetter){ mark = 'STUDENT ANSWER'; }
+        return `<div class="ropt ${cls}"><span>${letter}) ${escapeHtml(optText)}</span>${mark ? `<span class="ropt-mark">${mark}</span>` : ''}</div>`;
+      }).join('');
+
+      return `
+        <div class="review-qcard">
+          ${tagHtml}
+          <div class="qnum">QUESTION ${qi+1}</div>
+          <div class="qtext">${escapeHtml(q.t)}${codeHtml}</div>
+          ${optsHtml}
+        </div>
+      `;
+    }).join('');
+  });
+
+  return header + wrongSummaryHtml + bodyHtml;
+}
+
+/* =========================================================
+   STUDENT'S OWN "View Full Answer Sheet"
+   Reuses the same #screen-admin-detail screen and the same
+   renderFullPaperHtml() renderer as the admin dashboard, so
+   the review UI is identical for students and admin. Only
+   the back button destination differs.
+   ========================================================= */
+function viewMyPaper(){
+  const r = window.__myRecord;
+  if(!r) return;
+
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-admin-detail').classList.remove('hidden');
+
+  const backBtn = document.getElementById('paperBackBtn');
+  backBtn.textContent = '← Back to Submission';
+  backBtn.onclick = backToResult;
+
+  document.getElementById('paperWrap').innerHTML = renderFullPaperHtml(r);
+}
+
+function backToResult(){
+  document.getElementById('screen-admin-detail').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+}
+
+/* =========================================================
+   ADMIN DASHBOARD  (open link with #admin at the end)
+   ========================================================= */
+const ADMIN_USERNAME = 'Parth';
+const ADMIN_PASSWORD = '24/122005'; // change this line to set your own password
+
+function showAdminLogin(){
+  document.getElementById('screen-landing').classList.add('hidden');
+  document.getElementById('screen-admin-login').classList.remove('hidden');
+}
+
+function checkAdminLogin(){
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value.trim();
+  const err = document.getElementById('loginError');
+  if(u.toLowerCase() === ADMIN_USERNAME.toLowerCase() && p === ADMIN_PASSWORD){
+    err.textContent = '';
+    document.getElementById('screen-admin-login').classList.add('hidden');
+    loadAdmin();
+  }else{
+    err.textContent = 'Incorrect username or password.';
+  }
+}
+
+async function loadAdmin(){
+  document.getElementById('screen-admin').classList.remove('hidden');
+  const wrap = document.getElementById('adminTableWrap');
+  try{
+    const res = await apiGet(`action=list&password=${encodeURIComponent(ADMIN_PASSWORD)}`);
+    if(res.error){ wrap.innerHTML = `<p class="mono" style="color:var(--alert);">${escapeHtml(res.error)}</p>`; return; }
+    const records = res.submissions || [];
+    records.sort((a,b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+    window.__records = records;
+    window.__published = !!res.published;
+    updatePublishBtn();
+    renderAdminTable(records);
+  }catch(e){
+    wrap.innerHTML = '<p class="mono" style="color:var(--alert);">Could not load submissions — check that SCRIPT_URL is set correctly and you have internet access.</p>';
+  }
+}
+
+function updatePublishBtn(){
+  const btn = document.getElementById('publishToggleBtn');
+  if(window.__published){
+    btn.textContent = '✓ Results Published — Click to Unpublish';
+    btn.style.background = 'var(--accent)';
+  }else{
+    btn.textContent = 'Publish Results to Students';
+    btn.style.background = 'var(--alert)';
+  }
+}
+
+async function togglePublish(){
+  const newValue = !window.__published;
+  const btn = document.getElementById('publishToggleBtn');
+  btn.textContent = 'Updating…';
+  try{
+    const res = await apiPost({ action:'setPublished', value:newValue, password: ADMIN_PASSWORD });
+    if(!res.ok) throw new Error(res.error || 'failed');
+    window.__published = newValue;
+    updatePublishBtn();
+  }catch(e){
+    alert('Could not update publish status. Try again.');
+    updatePublishBtn();
+  }
+}
+
+function renderAdminTable(records){
+  const wrap = document.getElementById('adminTableWrap');
+  let rows = records.map((r, idx) => `
+    <tr onclick="viewPaper(${idx})">
+      <td>${escapeHtml(r.name)}</td>
+      <td>${new Date(r.submittedAt).toLocaleString()}</td>
+      <td>${escapeHtml(r.language || '—')}</td>
+      <td>${r.finalScore}</td>
+      <td>${r.correct}</td>
+      <td>${r.wrong}</td>
+      <td>${r.unanswered}</td>
+      <td>${r.autoSubmitted ? 'Auto (timeout)' : 'Manual'}</td>
+    </tr>
+  `).join('');
+  wrap.innerHTML = `
+    <table>
+      <thead><tr><th>Name</th><th>Submitted At</th><th>Sec.5 Lang</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Type</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="mono" style="color:var(--ink-soft);font-size:11.5px;margin-top:14px;">${records.length} submission(s) total. Click any row above to see that student's full answered paper.</p>
+  `;
+}
+
+function backToList(){
+  document.getElementById('screen-admin-detail').classList.add('hidden');
+  document.getElementById('screen-admin').classList.remove('hidden');
+}
+
+function viewPaper(idx){
+  const r = (window.__records || [])[idx];
+  if(!r) return;
+  document.getElementById('screen-admin').classList.add('hidden');
+  document.getElementById('screen-admin-detail').classList.remove('hidden');
+
+  const backBtn = document.getElementById('paperBackBtn');
+  backBtn.textContent = '← Back to Results Dashboard';
+  backBtn.onclick = backToList;
+
+  document.getElementById('paperWrap').innerHTML = renderFullPaperHtml(r);
+}
+
+function getQuestionSetFor(sec){
+  if(sec.key === 'progoutput') return PROG_OUTPUT[sec.language] || [];
+  const found = SECTIONS.find(s => s.key === sec.key);
+  return found ? found.questions : [];
+}
+
+function exportCSV(){
+  const records = window.__records || [];
+  if(records.length === 0){ alert('No submissions to export yet.'); return; }
+  let header = ['Name','Submitted At','Section 5 Language','Final Score','Correct','Wrong','Unanswered','Submit Type'];
+  const maxQPerSection = Math.max(...SECTIONS.map(s => s.questions ? s.questions.length : 20));
+  SECTIONS.forEach((s, si) => {
+    for(let i=1;i<=maxQPerSection;i++) header.push(`S${si+1}.Q${i}`);
+  });
+  const rows = [header];
+  records.forEach(r => {
+    const row = [r.name, new Date(r.submittedAt).toLocaleString(), r.language || '—', r.finalScore, r.correct, r.wrong, r.unanswered, r.autoSubmitted ? 'Auto (one or more)' : 'Manual'];
+    (r.sections || []).forEach(sec => {
+      sec.responses.forEach(resp => row.push(resp.given ? `${resp.given}${resp.status==='correct'?' (correct)':''}` : '—'));
+      for(let i = sec.responses.length; i < maxQPerSection; i++) row.push('');
+    });
+    rows.push(row);
+  });
+  const csv = rows.map(row => row.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `placement_test_results_${Date.now()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Route: check for #admin ---------- */
+if(window.location.hash === '#admin'){
+  showAdminLogin();
+}
+</script>
+</body>
+</html>
